@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-ground="sand" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patricio Ramos: ingeniero de sistemas y sus proyectos</title>
+<meta name="description" content="Portafolio de Patricio Ramos Ortiz, ingeniero de sistemas de Piura: una app móvil con 36 pruebas, un control de acceso con reconocimiento facial y un caso de datos del dengue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prortz.github.io/">
+<meta property="og:title" content="Patricio Ramos: ingeniero de sistemas">
+<meta property="og:description" content="Una app móvil con 36 pruebas, un control de acceso con reconocimiento facial y un caso de datos del dengue. Todo el código está en GitHub.">
+<meta property="og:image" content="https://prortz.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prortz.github.io/share.jpg">
+<link rel="canonical" href="https://prortz.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>:root { --p-bg:#f7f7f5; --p-surface:#ebebe8; --p-ink:#000000; --p-muted:#666662; --p-accent:#d0106f; --p-accent-ink:#ffffff; --p-action:#d0106f; --p-action-ink:#ffffff;
+  --p-inv-bg:#000000; --p-inv-surface:#010101; --p-inv-ink:#f7f7f5; --p-inv-muted:#828280; --p-inv-accent:#d0106f; --p-inv-accent-ink:#ffffff; --p-inv-action:#d0106f; --p-inv-action-ink:#ffffff;
+  --font-display:"Host Grotesk", system-ui, sans-serif; --font-text:"Host Grotesk", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight:500; --display-tracking:-0.035em; --display-tracking-xl:-0.04em; }</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+  /* the fragments outside a card take the page's face and a white surface */
+  .hero__window > .ui-win, .app.ui { --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: 12px; }
+  .hero__window > .ui-win { --fx-bg: #fff; --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted); --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink); }
+  .ui-win__crumb .ui-icon { width: 14px; height: 14px; flex: none; }
+
+  /* registro: one app window across the .wrap, the list beside the open item */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* the open item is a sheet of paper on a quiet field */
+  .app > .app__pane--open { background: var(--u-fill); display: flex; justify-content: center; align-items: flex-start; padding: 32px 24px 0; }
+  .app > .app__pane--open::after { background: linear-gradient(transparent, var(--u-fill)); }
+  .app .ui-doc { width: min(100%, 520px); }
+  @media (max-width: 639px) { .app > .app__pane--open { padding: 20px 12px 0; } }
+
+  /* proyecto: the words with the four figures on the diagram frame's bottom line */
+  #proyecto .split-col { gap: 0; }
+  #proyecto .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); padding-top: var(--s-6); }
+  #proyecto .stat { border-top: 1px solid var(--line-strong); padding-top: var(--s-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); align-content: start; justify-content: normal; }
+
+  /* niveles: one panel height for the four tiles */
+  #niveles .panel { --p-h: 352px; }
+  @media (max-width: 639px) { #niveles .panel { --p-h: 150px; } }
+
+  /* the app: two real screens in phone shells on the lit ground, at the height of the shorter one (582px),
+     so both stand level; a short frame cuts them under the fade, a tall one leaves ground under them */
+  .frame > .phones { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; gap: var(--s-5); padding: var(--s-7) var(--s-6) 0;
+    -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 56px), transparent calc(100% - 4px)); mask: linear-gradient(to bottom, #000 calc(100% - 56px), transparent calc(100% - 4px)); }
+  .phone { flex: 0 1 var(--w); min-width: 0; padding: 6px; border-radius: 30px; background: #0d0d10; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 24px 40px -16px rgb(0 0 0 / .45); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+  .phone--a { --w: 230px; } .phone--b { --w: 294px; }
+  @media (max-width: 639px) { .frame > .phones { padding: var(--s-5) var(--s-4) 0; gap: var(--s-3); } .phone { padding: 4px; border-radius: 22px; } .phone img { border-radius: 18px; } }
+
+  /* nav menu card: the screen at its own size on the panel's ground */
+  .menu-card .panel > img.shot { position: absolute; left: 50%; top: 16px; width: min(238px, 80%); height: auto; translate: -50% 0; border-radius: 12px 12px 0 0; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 12px 24px -10px rgb(0 0 0 / .4); }
+
+  /* the lead takes the ink: the kit's muted grey reads 5.4:1 on this ground and body text needs 7:1 */
+  .hero--centred .hero__lead { color: color-mix(in oklab, var(--ink) 80%, var(--bg)); }
+  /* the second button stands 1.5:1 off the ground: the tonal fill at 16 % of the ink */
+  html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var(--ink) 16%, var(--bg)); }
+  html[data-buttons="tonal"] .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 22%, var(--bg)); }
+  /* the lowest severity in the defect list: the soft grey lifted to 4.5:1 on its row */
+  .app .ui-win__st.is-done { color: color-mix(in oklab, var(--u-soft) 55%, var(--u-ink)); }
+
+  /* the terminal: on a narrow pane the prompt drops its folder, so the typed command keeps its room */
+  @container ui-term (max-width: 361px) { .ui-term .ui-term__cwd { display: none; } }
+
+  /* the bar under 360px keeps the logo and the menu button; the hero's button is on that first screen */
+  @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }
+
+  /* the hero's pill runs the container's width on a phone */
+  @media (max-width: 639px) { .hero .pill { display: flex; width: 100%; justify-content: space-between; } }
+
+  /* the dark band's inset panel keeps 20px at its top on a tablet, so its first line never sits flush with the edge */
+  @media (max-width: 999px) { #app { --mo-gap: 20px; } }
+
+  /* footer, phone: the kit turns each social link into a flex row for its 44px target, which leaves the
+     mark at the left edge of its circle; centre it */
+  @media (max-width: 639px) { .footer__legal .socials a { justify-content: center; } }
+
+  /* footer, phone: the close and its links on one screen: the name already stands in the bar, so the links start the
+     second row, and the gaps between the rows step down one size */
+  @media (max-width: 639px) {
+    footer.closing .grid > .stack-4 { display: none; }
+    footer.closing > .wrap { row-gap: var(--s-6); }
+    .closing__links > .grid { row-gap: var(--s-4); }
+  }
+
+  /* niveles: each card is a target of the menu, landing under the fixed bar */
+  #niveles article[id] { scroll-margin-top: calc(var(--nav) + var(--s-5)); }
+
+  /* proyecto, desktop: the four figures stand on the grid's column lines (a 5-track grid with the page's gutter:
+     the first figure over columns 1-3, the second over 4-5) */
+  @media (min-width: 1024px) {
+    #proyecto .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    #proyecto .stat:nth-child(odd) { grid-column: 1 / span 3; }
+    #proyecto .stat:nth-child(even) { grid-column: 4 / span 2; }
+  }
+
+
+  /* niveles, a desktop 800px tall or less (1024x768, 1366x768): the first group fits its screen, the fragments keep an even 24px */
+  @media (min-width: 1024px) and (max-height: 800px) {
+    #niveles { --head-gap: 24px; }
+    #niveles .panel { --p-h: 332px; }
+    #niveles .at-rise { --ay: 24px; }
+  }
+
+  /* a tablet: the four cards take the height the screen leaves, so a group never ends far above the next screen */
+  #niveles .at-rise { --ay: 40px; }
+  @media (min-width: 640px) and (max-width: 1023px) { #niveles .panel { --p-h: clamp(352px, calc(100svh - 470px), 600px); } #niveles .at-rise { --ay: max(40px, calc(50% - 145px)); } }
+
+  /* a tablet: the two phones scale with the screen's height, so both stand whole in their frame */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .phone--a { --w: clamp(150px, calc((100svh - 554px) / 2.676 + 12px), 230px); }
+    .phone--b { --w: clamp(191px, calc(((100svh - 554px) / 2.676 + 12px) * 1.2965 - 3.56px), 294px); }
+  }
+
+  /* a phone: the app's and the project's blocks count in their section's height (a flex basis of 0 would let
+     a short screen, 320x640, run them over the next section) */
+  @media (max-width: 639px) { #proyecto .grid.fill, #app .grid.fill, #proyectos .grid.fill { flex: 1 0 auto; } #proyecto .stats { padding-top: var(--s-4); } }
+
+  /* the mocks' selected row takes the second button's fill, so the page shows one primary and one secondary look */
+  .ui-win .ui-win__nav.is-on { background: color-mix(in oklab, var(--ink) 16%, var(--bg)); }
+  /* the terminal's muted grey (counts, folder, prompt sign) lifted to 4.5:1 on its white */
+  .ui.ui-term { --u-muted: #6b6b68; }
+  /* a phone: the second screen's two cards take 240px panels, so the screen's leftover stays under 60px */
+  @media (max-width: 639px) { #niveles .wrap > .grid .panel { --p-h: 240px; } }
+
+  /* registro, tablet and phone: the open item's pane keeps the window's ground, the sheet of paper stays */
+  @media (max-width: 1023px) {
+    .app > .app__pane--open { background: var(--u-bg); }
+    .app > .app__pane--open::after { background: linear-gradient(transparent, var(--u-bg)); }
+  }
+
+  /* ---- the personal page: what the restructure adds ---- */
+
+  /* hero: the name in the headline, the role on its own line under it */
+  .hero__role { display: block; margin-top: .12em; font-size: .46em; line-height: 1.1; letter-spacing: -.025em; }
+
+  /* proyectos: four panels of one height, so nothing under the tabs moves when another one opens */
+  #proyectos [role="tabpanel"] { display: grid; gap: var(--s-3); align-content: start; min-height: var(--panel-h, 220px); }
+  #proyectos [role="tabpanel"][hidden] { display: none; }
+  #proyectos .link-row { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+
+  /* proyectos, the first screen: a phone in its shell, cut by the frame's foot */
+  #proyectos .slot-phone .phone { width: 294px; max-width: 100%; margin-inline: auto; }
+  @media (max-width: 639px) { #proyectos .slot-phone .phone { width: min(260px, 100%); } }
+
+  /* proyectos, the encryptor's screen: its own labels, its five rules and its three buttons */
+  .enc { overflow: hidden; }
+  .enc__body { display: grid; gap: 12px; padding: 16px; }
+  .enc__field { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--u-r2); background: var(--u-fill); box-shadow: inset 0 0 0 1px var(--u-line); }
+  .enc__field--out { background: var(--u-tint); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 22%, transparent); }
+  .enc__label { font-size: 13px; line-height: 16px; color: var(--u-text-2); }
+  .enc__text { font: 500 16px/24px var(--ui-mono, ui-monospace, Menlo, Consolas, monospace); color: var(--u-ink); overflow-wrap: anywhere; }
+  .enc__rules { display: flex; flex-wrap: wrap; gap: 6px; }
+  .enc__rules li { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--u-fill); box-shadow: inset 0 0 0 1px var(--u-line); font: 500 13px/1 var(--ui-mono, ui-monospace, Menlo, Consolas, monospace); color: var(--u-text-2); }
+  .enc__rules li i { font-style: normal; color: var(--u-muted); }
+  .enc__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .enc__note { margin: 0; font-size: 13px; line-height: 16px; color: var(--u-muted); }
+
+  /* proyectos: the four tabs on one row where the column holds them, two by two where it does not */
+  @media (min-width: 1024px) and (max-width: 1279px), (max-width: 639px) { #proyectos .tab { flex: 1 1 calc(50% - 4px); } }
+
+  /* hero, phone: the window keeps the project and its words; the language chip would run past its edge */
+  @media (max-width: 639px) { .hero__window .ui-win__st { display: none; } }
+
+  /* sobre mí: the tools under the words */
+  #sobre-mi .ic-chip-row { margin-top: var(--s-2); }
+  @media (max-width: 639px) { #sobre-mi .ic-chip-row > .ic-chip { flex: 1 1 auto; justify-content: center; } }
+  /* sobre mí: the window stands on the page's own ground, its eight rows as tall as the words beside it */
+  #sobre-mi .ui-win { width: 100%; --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: 12px; --fx-bg: #fff; --fx-surface: var(--surface); --fx-ink: var(--ink); --fx-muted: var(--muted); --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink); }
+  /* a desktop: the rows take the height the screen leaves (80px at 900 tall), so the window never runs past its section on a short laptop */
+  @media (min-width: 1024px) { #sobre-mi .ui-win .ui-win__row { height: clamp(52px, calc((100svh - 240px) / 8), 80px); grid-template-rows: 20px 18px; } }
+  /* a phone: two screens, the words on the first and the window at the foot of the second, so the gap to the footer
+     is the page's usual one; a description takes the lines it needs, so no row ends in an ellipsis */
+  @media (max-width: 639px) {
+    #sobre-mi { --hm: 2; }
+    #sobre-mi .grid { flex: 1 0 auto; display: flex; flex-direction: column; row-gap: var(--s-6); }
+    #sobre-mi .grid > :last-child { margin-top: auto; }
+    #sobre-mi .ui-win .ui-win__row { height: auto; min-height: 84px; padding-block: 12px; grid-template-rows: auto auto; }
+    #sobre-mi .ui-win .ui-win__sub { white-space: normal; overflow: visible; line-height: 16px; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (a portfolio shows real UI, real test data and real tools; the kit has no personal-portfolio kind)
+     plan line 1: software; a personal page of the person's own projects; one main action: write an email.
+     plan line 2 (deal): hero centred, nav nav-mega (nav-cards was dealt but there are no photographs: re-dealt from nav-mega|nav-centre),
+       close close-type, footer footer-columns, rhythm dark-band (the #app section), buttons tonal, mark ring,
+       palette card-pastels (a flat pink accent on near-black and off-white reads as a design studio's, fits a personal page), pairing host (Host Grotesk + JetBrains Mono),
+       radius soft, ground sand, effect gradient-mesh (hero frame, seed 11), grounds none.
+     moments: line-carries-colour on #app (the dark band keeps its ground while the app screens appear above the line),
+       counter-rolls on the four figures of #proyecto (36, 19, 15, 90 %: all from the PPP2 report).
+     voice card: technical and dry, first person, facts only, plain verbs, no adjectives about myself.
+     screens: hero 1, proyectos 1, proyecto 1, app 1, niveles 2, registro 1, sobre-mi 1, footer 1. Beats: hero effect, proyecto counter, app line; a calm section between each; the back third calm.
+     Facts: the EJARAD TIC figures come from the PPP2 report (2026); the other projects from their public repositories
+     (README, code and tests); studies and work from the CV. Nothing is assumed. -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Patricio Ramos</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#proyectos">Proyectos</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#proyecto" data-spy="proyecto app niveles registro">Prácticas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Niveles de prueba</p>
+              <a href="#unitarias">Unitarias<span>36 pruebas con flutter_test</span></a>
+              <a href="#aceptacion">Aceptación<span>Escenarios Gherkin por historia</span></a>
+              <a href="#rendimiento">Rendimiento<span>Carga de pantallas: −56&nbsp;%</span></a>
+              <a href="#seguridad">Seguridad<span>Políticas por rol en 15 tablas</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Informe de PPP2</p>
+              <a href="#registro">Defectos<span>19 registrados, 19 corregidos</span></a>
+              <a href="#proyecto">Proyecto<span>Flutter, Supabase y Android</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#app">
+              <div class="panel"><img class="shot" src="img/app-cotizador.png" alt="Pantalla del cotizador de la app con la advertencia de más de 90 m" width="238" height="637" loading="lazy"></div>
+              <span class="t-card">La app</span>
+              <span class="t-small muted">Cotizador ANSI/TIA-568: avisa si un tramo pasa de 90&nbsp;m</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#sobre-mi">Sobre mí</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:patricioramosortiz@gmail.com">Escribirme</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#proyectos"><span>Mi trabajo en GitHub</span><span class="muted">Ver los proyectos</span></a>
+        <h1 id="hero-h">Patricio Ramos <span class="hero__role">Ingeniero de Sistemas</span></h1>
+        <p class="hero__lead">Una app móvil con 36 pruebas automatizadas, un control de acceso con reconocimiento facial, un caso de datos del dengue y un encriptador de texto. Todo el código está en GitHub.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:patricioramosortiz@gmail.com">Escribirme un correo</a><a class="btn btn--secondary" href="CV-Patricio-Ramos-Ortiz.pdf" download>Descargar el CV</a></div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="11" role="img" aria-label="Los cinco repositorios públicos de Patricio en GitHub: ejarad-tic-app, Reconocimiento_Facial, Integration_CasoDengue, AnalisisCasoDengue y Encriptador-de-texto">
+        <div class="ly-piece ui ui-panel ui-win ui-win--compact" data-ui="window" aria-hidden="true">
+          <div class="ui-win__bar">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-win__crumb"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5v7a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H8L6.8 3.5H3.5a1 1 0 0 0-1 1z"/></svg>Prortz <i>/</i> <b>Repositorios</b></span>
+            <span class="ui-spacer"></span>
+            <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+          </div>
+          <div class="ui-win__body">
+            <nav class="ui-win__side" aria-hidden="true">
+              <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>Todos<em>5</em></span>
+              <span class="ui-win__label">Año</span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2026<em>2</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2025<em>2</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2023<em>1</em></span>
+            </nav>
+            <div class="ui-win__main">
+              <div class="ui-win__cols" aria-hidden="true"><span>Repositorio</span><span>Descripción</span><span>Lenguaje</span><span></span></div>
+              <ul class="ui-win__rows">
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">26</span><span class="ui-win__who">ejarad-tic-app</span><span class="ui-win__sub">App Android de cableado estructurado</span><span class="ui-win__st" data-st>Dart</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">26</span><span class="ui-win__who">Reconocimiento_Facial</span><span class="ui-win__sub">Acceso por reconocimiento facial y PIN</span><span class="ui-win__st" data-st>Python</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">25</span><span class="ui-win__who">Integration_CasoDengue</span><span class="ui-win__sub">Casos de dengue en un modelo estrella</span><span class="ui-win__st" data-st>SSIS</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">25</span><span class="ui-win__who">AnalisisCasoDengue</span><span class="ui-win__sub">Análisis multidimensional del dengue</span><span class="ui-win__st" data-st>SSAS</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">23</span><span class="ui-win__who">Encriptador-de-texto</span><span class="ui-win__sub">Encriptador de texto por vocales</span><span class="ui-win__st" data-st>JavaScript</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="proyectos" aria-labelledby="proyectos-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-5">
+          <div class="section-head"><h2 id="proyectos-h">Cuatro proyectos con su código en GitHub</h2></div>
+          <div class="tabs" role="tablist" aria-label="Proyectos">
+            <button class="tab" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1 screen-1">Cableado</button>
+            <button class="tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2 screen-2">Acceso facial</button>
+            <button class="tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3 screen-3">Dengue</button>
+            <button class="tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4 screen-4">Encriptador</button>
+          </div>
+          <div id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <p class="t-label">ejarad-tic-app · Dart · 2026</p>
+            <p class="t-lead">App Android que estima materiales de cableado estructurado y registra cada obra por hitos, con evidencias fotográficas. Tiene 36 pruebas unitarias y 19 defectos corregidos.</p>
+            <p class="link-row"><a class="link" href="#proyecto">Ver el caso</a><a class="link" href="https://github.com/Prortz/ejarad-tic-app">Ver el código</a></p>
+          </div>
+          <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <p class="t-label">Reconocimiento_Facial · Python · 2026</p>
+            <p class="t-lead">Control de acceso a una vivienda: reconoce rostros en tiempo real, genera claves temporales para las visitas y abre la puerta con un Arduino o un ESP32. Su API usa FastAPI y tiene 22 pruebas. Se desarrolló para un grupo de niños de un colegio.</p>
+            <p><a class="link" href="https://github.com/Prortz/Reconocimiento_Facial">Ver el repositorio</a></p>
+          </div>
+          <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <p class="t-label">Integration_CasoDengue · SSIS · 2025</p>
+            <p class="t-lead">Paquete de Integration Services que carga los casos de dengue de 2000 a 2023 en un modelo estrella, con una tabla de hechos y cuatro dimensiones. Un segundo repositorio, en Analysis Services, guarda su análisis.</p>
+            <p class="link-row"><a class="link" href="https://github.com/Prortz/Integration_CasoDengue">Ver la carga de datos</a><a class="link" href="https://github.com/Prortz/AnalisisCasoDengue">Ver el análisis</a></p>
+          </div>
+          <div id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+            <p class="t-label">Encriptador-de-texto · JavaScript · 2023</p>
+            <p class="t-lead">Encriptador de texto en HTML, CSS y JavaScript, sin librerías: cambia cada vocal por un fragmento (e por «enter», u por «ufat») y deshace el cambio. Solo admite minúsculas, sin acentos. En 2026 rehice su diseño para que se adapte a cualquier pantalla.</p>
+            <p class="link-row"><a class="link" href="https://prortz.github.io/Encriptador-de-texto/">Probar la demo</a><a class="link" href="https://github.com/Prortz/Encriptador-de-texto">Ver el código</a></p>
+          </div>
+        </div>
+        <div class="frame frame--lit frame--fill frame--split span-6 start-7">
+          <div class="stage stage--fade-br">
+
+            <div class="at-rise slot-phone" id="screen-1" role="img" aria-label="Pantalla de una obra en la app: su progreso de certificación y sus hitos técnicos con evidencias fotográficas" style="--ax:calc(50% - 147px);--ay:40px;--ay-sm:16px">
+              <div class="phone"><img src="img/app-obra.png" alt="" width="282" height="582" loading="lazy"></div>
+            </div>
+
+            <div class="at-rise fit" id="screen-2" hidden role="img" aria-label="El asistente de Smart Access genera una clave temporal de cuatro horas para una visita" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:max(24px, calc(50% - 196px));--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head">
+                  <span class="ui-agent" aria-hidden="true"></span>
+                  <div class="ui-title">Asistente Smart Access</div>
+                  <span class="ui-chat__online">En línea</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chat__tool" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10" transform="rotate(45 8 8)"/></svg></span>
+                </div>
+                <div class="ui-chat__body">
+                  <div class="ui-chat__day">Hoy</div>
+                  <div class="ui-msg ui-msg--me" data-chat-q>
+                    <span class="ui-msg__text">Genera una clave para Maria</span>
+                  </div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a>
+                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                    <span class="ui-msg__col">
+                      <span class="ui-chat__answer">Clave temporal lista para <b>Maria</b>. <b>PIN 482915</b>, válida 4 horas.</span>
+                      <span class="ui-chat__srcs">
+                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="5.5" cy="10.5" r="2.5"/><path d="M7.4 8.6 13 3M11 5l1.8 1.8"/></svg>Claves temporales</span>
+                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h6"/></svg>Registro de accesos</span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="ui-msg ui-msg--me">
+                    <span class="ui-msg__text">Gracias</span>
+                  </div>
+                </div>
+                <div class="ui-chat__input">
+                  <span class="ui-chat__ph">Escribe un mensaje</span>
+                  <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="at-rise fit" id="screen-3" hidden role="img" aria-label="Consulta SQL de la dimensión DimEnfermedad: traduce los códigos CIE-10 A97.0, A97.1 y A97.2 a su nombre" style="--fit-max:500px;--ax:max(24px, 50% - 250px);--ay:max(24px, calc(50% - 132px));--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-panel ui-code" data-ui="code">
+                <div class="ui-code__tabs">
+                  <span class="ui-code__tab is-on"><i class="ui-code__lang">SQL</i>DimEnfermedad</span>
+                  <span class="ui-code__tab"><i class="ui-code__lang">SQL</i>DimGeografia</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>CIE-10</span>
+                </div>
+                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">SELECT</span></span>
+<span class="ui-code__ln" data-n="2">  diagnostico <span class="k">AS</span> Codigo_CIE10,</span>
+<span class="ui-code__ln" data-n="3">  <span class="k">CASE</span> diagnostico</span>
+<span class="ui-code__ln is-mark" data-n="4">    <span class="k">WHEN</span> <span class="n">'A97.0'</span> <span class="k">THEN</span> <span class="n">'Dengue clásico'</span></span>
+<span class="ui-code__ln" data-n="5" data-note="A97.1 es dengue hemorrágico.">    <span class="k">WHEN</span> <span class="n">'A97.1'</span> <span class="k">THEN</span> <span class="n">'Dengue hemorrágico'</span></span>
+<span class="ui-code__ln" data-n="6" data-note="A97.2 es síndrome de choque por dengue.">    <span class="k">WHEN</span> <span class="n">'A97.2'</span> <span class="k">THEN</span> <span class="n">'Síndrome de choque por dengue'</span></span>
+<span class="ui-code__ln" data-n="7">    <span class="k">ELSE</span> <span class="n">'Otro/No definido'</span></span>
+<span class="ui-code__ln" data-n="8">  <span class="k">END</span> <span class="k">AS</span> Descripcion,</span></code></pre>
+                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>A97.0 es dengue clásico.</span></div>
+              </div>
+            </div>
+
+            <div class="at-rise fit" id="screen-4" hidden role="img" aria-label="El encriptador convierte «hola mundo» en «hoberlai mufatndober» con cinco reglas de sustitución de vocales" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:max(24px, calc(50% - 220px));--ay-sm:16px">
+              <div class="ui ui-panel enc" aria-hidden="true">
+                <div class="ui-head">
+                  <div class="ui-title">Encriptador de texto</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta">HTML · CSS · JavaScript</div>
+                </div>
+                <div class="enc__body">
+                  <div class="enc__field"><span class="enc__label">Ingresa el texto aquí</span><span class="enc__text">hola mundo</span></div>
+                  <div class="enc__field enc__field--out"><span class="enc__label">Texto encriptado con éxito</span><span class="enc__text">hoberlai mufatndober</span></div>
+                  <ul class="enc__rules">
+                    <li>a<i>→</i>ai</li><li>e<i>→</i>enter</li><li>i<i>→</i>imes</li><li>o<i>→</i>ober</li><li>u<i>→</i>ufat</li>
+                  </ul>
+                  <div class="enc__btns"><span class="ui-btn ui-btn--accent">Encriptar</span><span class="ui-btn ui-btn--ghost">Desencriptar</span><span class="ui-btn ui-btn--ghost">Copiar</span></div>
+                  <p class="enc__note">Solo letras minúsculas y sin acentos.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyecto" aria-labelledby="proyecto-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 split-col">
+          <div class="section-head"><h2 id="proyecto-h">Proyecto de prácticas</h2></div>
+          <p class="t-lead">Desarrollé y probé una app Android con Flutter y Supabase que estima cableado estructurado. Usamos Scrum: 6 sprints y 13 historias de usuario. Las cifras son de mi informe de prácticas.</p>
+          <div class="stats split-col__end" data-moment="counter-rolls">
+            <div class="stat"><p class="t-stat">36</p><p class="t-small muted">pruebas unitarias aprobadas</p></div>
+            <div class="stat"><p class="t-stat">19</p><p class="t-small muted">defectos registrados, todos corregidos</p></div>
+            <div class="stat"><p class="t-stat">15</p><p class="t-small muted">tablas con políticas por rol</p></div>
+            <div class="stat"><p class="t-stat">90 %</p><p class="t-small muted">menos peso en las fotos, medido con 10</p></div>
+          </div>
+        </div>
+        <div class="frame frame--lit frame--fill span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"Las pruebas conectan Flutter, Android, Supabase, PostgreSQL y GitHub.","center":{"label":"Pruebas","icon":"ui:bug"},"spokes":[{"label":"Flutter","icon":"flutter","meta":"36 pruebas"},{"label":"Android","icon":"android","meta":"Android 16"},{"label":"Supabase","icon":"supabase","meta":"15 tablas con RLS"},{"label":"PostgreSQL","icon":"postgres","meta":"Validación con SQL"},{"label":"GitHub","icon":"github","meta":"Repositorio público"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="app" aria-labelledby="app-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-5">
+          <div class="section-head"><h2 id="app-h">La app, probada en un Android real</h2></div>
+          <p class="t-lead">Estima metrados de cableado estructurado, avisa cuando un tramo supera los 90&nbsp;m de la norma y registra evidencias de obra sin señal.</p>
+        </div>
+        <div class="frame frame--lit frame--fill span-6 start-7">
+          <div class="phones" role="img" aria-label="Dos pantallas de la app: el cotizador con la advertencia de más de 90 m y una obra con sus hitos técnicos">
+            <div class="phone phone--a"><img src="img/app-cotizador.png" alt="" width="238" height="637" loading="lazy"></div>
+            <div class="phone phone--b"><img src="img/app-obra.png" alt="" width="282" height="582" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="niveles" aria-labelledby="niveles-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="niveles-h">Pruebas en cuatro niveles. <span class="muted">Unitarias, aceptación, rendimiento y seguridad.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6" id="unitarias">
+            <h3>Ejecuto 36 pruebas unitarias</h3>
+            <p>Cuatro archivos con flutter_test. El motor de cálculo llega al 100&nbsp;% de cobertura.</p>
+            <div class="panel">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-term__title">ejarad-tic-app</span>
+                  </div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/ejarad-tic-app</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>flutter test --coverage</span></div>
+                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 de 4 archivos</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">tia568_calculator_test.dart</span><span class="ui-term__n">14 pruebas</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">validators_test.dart</span><span class="ui-term__n">12 pruebas</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">catalogo_matching_test.dart</span><span class="ui-term__n">9 pruebas</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">widget_test.dart</span><span class="ui-term__n">1 prueba</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Pruebas</span><span class="ui-term__val">36 aprobadas</span><span class="ui-term__dim">(36)</span></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Cobertura</span><span class="ui-term__val">100 %</span><span class="ui-term__dim">del motor</span></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Listo</b><span class="ui-term__dim">el 19/11/2026</span></div>
+                      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/ejarad-tic-app</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6" id="aceptacion">
+            <h3>Verifico cada escenario Gherkin</h3>
+            <p>Cada historia trae escenarios Dado, Cuando y Entonces. Los ejecuté en un Android 16.</p>
+            <div class="panel">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay-sm:16px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">HU-03 · Exceso de 90&nbsp;m</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>5 de 5</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Dado que el tramo pasa de 90&nbsp;m</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cuando intento estimar</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Entonces veo la advertencia</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Y no permite continuar</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Y ofrece el gabinete IDF</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6" id="rendimiento">
+          <h3>Mido la carga de una pantalla</h3>
+          <p>En una simulación de la carga, el detalle de proyecto bajó de 2,45&nbsp;s a 1,08&nbsp;s al paralelizar sus consultas.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner fit to-edge" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-opts='{"fill":true}' data-values="2471,2761,2374,2344,2287,1091,1085,1082,1120,1007" data-prev="618,690,594,586,572,273,271,271,280,252">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top">
+                    <span class="ui-stat__label">Detalle de proyecto</span>
+                    <span class="ui-stat__range">Antes y después<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                  </div>
+                  <div class="ui-stat__line">
+                    <span class="ui-stat__num" data-stat-num>1,08 s</span>
+                    <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M3 6.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>−56 %</span>
+                    <span class="ui-stat__sub">frente a 2,45 s</span>
+                  </div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="27.19" width="32.80" height="92.81"/><rect rx="3" x="40.80" y="16.30" width="32.80" height="103.70"/><rect rx="3" x="81.60" y="30.83" width="32.80" height="89.17"/><rect rx="3" x="122.40" y="31.96" width="32.80" height="88.04"/><rect rx="3" x="163.20" y="34.10" width="32.80" height="85.90"/><rect rx="3" x="204.00" y="79.02" width="32.80" height="40.98"/><rect rx="3" x="244.80" y="79.25" width="32.80" height="40.75"/><rect rx="3" x="285.60" y="79.36" width="32.80" height="40.64"/><rect rx="3" x="326.40" y="77.93" width="32.80" height="42.07"/><rect rx="3" x="367.20" y="82.18" width="32.80" height="37.82"/></g>
+                  </svg>                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6" id="seguridad">
+          <h3>Reviso la seguridad por rol</h3>
+          <p>Las políticas por rol cubren 15 tablas. El acceso anónimo se revocó en la migración de la Fase 4.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:24px;--ay:40px;--ax-sm:16px;--ay-sm:16px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">Controles de acceso</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>8 de 8 activos</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Políticas por rol</span><span class="ui-tg__sub">15 tablas operativas</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Políticas por rol"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Acceso anónimo revocado</span><span class="ui-tg__sub">Migración de la Fase 4</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Acceso anónimo revocado"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Vista sin DNI ni teléfono</span><span class="ui-tg__sub">perfiles_publico</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Vista sin DNI ni teléfono"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Bucket de actas privado</span><span class="ui-tg__sub">Solo miembros del proyecto</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Bucket de actas privado"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Borrado de actas</span><span class="ui-tg__sub">Reservado al Admin</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Borrado de actas"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Escritura de evidencias</span><span class="ui-tg__sub">Solo miembros del proyecto</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Escritura de evidencias"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Sesión con JWT</span><span class="ui-tg__sub">Supabase Auth</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Sesión con JWT"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Tres roles de usuario</span><span class="ui-tg__sub">Administrador, Supervisor y Técnico</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Tres roles de usuario"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="registro" aria-labelledby="registro-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head span-5"><h2 id="registro-h">Registro de 19 defectos, todos corregidos</h2></div>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">Cada fila es un defecto de la Tabla 36 del informe, con su gravedad y su sprint. El abierto, D-03, es el más grave: daba acceso total a las tablas operativas.</p>
+          <a class="link" href="#proyectos">Ver los proyectos</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Lista de los 19 defectos del informe ordenada por gravedad, con el defecto D-03 abierto a la derecha" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="9.5" r="3.5"/><path d="M5 6 3.5 4.5M11 6l1.5-1.5M4.5 9.5H2M11.5 9.5H14M5.5 12.5 4 14M10.5 12.5 12 14M6.5 5.5a1.5 1.5 0 0 1 3 0"/></svg>Defectos <i>/</i> <b>Todos</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>Todos<em>19</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5M8 10.8v.1"/></svg>Críticos<em>1</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"/></svg>Altos<em>4</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg>Medios<em>10</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9"/></svg>Bajos<em>4</em></span>
+                <span class="ui-win__label">Estado</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Corregidos<em>19</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Defecto</span><span>Descripción</span><span>Gravedad</span><span></span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row is-sel" data-row><span class="ui-avatar" data-tone="4">S4</span><span class="ui-win__who">D-03</span><span class="ui-win__sub">Acceso total a las tablas operativas</span><span class="ui-win__st is-you" data-st>Crítica</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-04</span><span class="ui-win__sub">Rol public con acceso total a anexos</span><span class="ui-win__st" data-st>Alta</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-05</span><span class="ui-win__sub">Error al guardar la cotización</span><span class="ui-win__st" data-st>Alta</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-10</span><span class="ui-win__sub">No se podía usar el gabinete IDF</span><span class="ui-win__st" data-st>Alta</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-13</span><span class="ui-win__sub">Cable Cat 6A con jacks Cat 6</span><span class="ui-win__st" data-st>Alta</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">S4</span><span class="ui-win__who">D-01</span><span class="ui-win__sub">Detalle de proyecto tardaba ≈ 2 s</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-06</span><span class="ui-win__sub">Catálogo cerraba al editar insumos</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-08</span><span class="ui-win__sub">Materiales del proyecto sin nombre</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-09</span><span class="ui-win__sub">DNI repetido: error de base de datos</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-11</span><span class="ui-win__sub">Sin rol de líder de obra</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-12</span><span class="ui-win__sub">Fibra OM3 calculada como cobre</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-14</span><span class="ui-win__sub">Siempre un solo switch</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-17</span><span class="ui-win__sub">Cat 5e tomaba cable Cat 6</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-18</span><span class="ui-win__sub">50 puntos daban 56 jacks, no 55</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-19</span><span class="ui-win__sub">Acta As-Built con «Material» y «und»</span><span class="ui-win__st" data-st>Media</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">S4</span><span class="ui-win__who">D-02</span><span class="ui-win__sub">Ahorro mostraba 0,8 % en vez de 75 %</span><span class="ui-win__st is-done" data-st>Baja</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">S5</span><span class="ui-win__who">D-07</span><span class="ui-win__sub">Textos desbordados en cabeceras</span><span class="ui-win__st is-done" data-st>Baja</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-15</span><span class="ui-win__sub">Huecos en el correlativo COT</span><span class="ui-win__st is-done" data-st>Baja</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S6</span><span class="ui-win__who">D-16</span><span class="ui-win__sub">Filtro «Planificación» sin resultados</span><span class="ui-win__st is-done" data-st>Baja</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Registro de defectos · D-03 · Sprint 4</div>
+              <div class="ui-doc__title">Políticas de acceso abiertas a todo usuario</div>
+              <div class="ui-doc__text">Las políticas iniciales «ejarad_auth_all» daban a cualquier usuario autenticado <mark class="ui-doc__mark is-on">acceso total a las tablas operativas</mark>. Gravedad: crítica.</div>
+              <div class="ui-doc__text">La corrección fue <mark class="ui-doc__mark" data-kind="Corregido" data-msg="15 tablas con políticas por rol." data-where="Migración de la Fase 3, 27/10/2026">RLS por rol</mark> y pertenencia. La migración elimina todas las políticas previas antes de recrearlas.</div>
+              <div class="ui-doc__text">En la Fase 4 se revocó el acceso anónimo y se cerraron las políticas del rol <mark class="ui-doc__mark" data-kind="Relacionado" data-msg="D-04: el rol public también tenía acceso total." data-where="Anexos y actas de entrega, sprint 6">public</mark> (D-04).</div>
+              <div class="ui-doc__text">Riesgo R-04, acceso no autorizado: mitigado entre los sprints 1 y 5 con RLS por rol, una vista sin DNI y un bucket privado de actas.</div>
+              <div class="ui-doc__text">Riesgo R-07, políticas abiertas al rol public: mitigado en el sprint 6 con la migración de la Fase 4.</div>
+              <div class="ui-doc__text">Resultado: el requisito RNF-02 cumple, con RLS en el 100&nbsp;% de las tablas operativas.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Crítica</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Acceso total para cualquier usuario autenticado.</div>
+              <div class="ui-doc__where" data-doc-where>Sprint 4, Tabla 36 del informe</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sobre-mi" aria-labelledby="sobre-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <div class="section-head"><h2 id="sobre-h">Sobre mí. <span class="muted">Estudios, trabajo y herramientas.</span></h2></div>
+          <p class="t-lead">Estudio Ingeniería de Sistemas en la UCV y egreso en diciembre de 2026. Mi tesis es un sistema de visión artificial con redes convolucionales, en Python y TensorFlow, para detectar anomalías en el limón sutil.</p>
+          <p class="t-lead">He desarrollado una app con Flutter y Supabase, escrito consultas SQL y diseñado casos de prueba. Mi inglés es intermedio.</p>
+          <div class="ic-chip-row">
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/flutter.svg" alt="" width="33" height="40">Flutter</span>
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/dart.svg" alt="" width="40" height="40">Dart</span>
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/python.svg" alt="" width="40" height="40">Python</span>
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/fastapi.svg" alt="" width="40" height="40">FastAPI</span>
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/javascript.svg" alt="" width="40" height="40">JavaScript</span>
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="" width="39" height="40">PostgreSQL</span>
+            <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/supabase.svg" alt="" width="39" height="40">Supabase</span>
+            <span class="ic-chip"><img class="ic ic-ink" src="assets/icons/github.svg" alt="" width="18" height="18" loading="lazy">GitHub</span>
+          </div>
+          <div class="btn-row"><a class="btn btn--secondary" href="CV-Patricio-Ramos-Ortiz.pdf" download>Descargar el CV</a><a class="btn btn--secondary" href="https://www.linkedin.com/in/patricioramosortiz">Ver mi perfil en LinkedIn</a></div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="ui ui-panel ui-win ui-win--compact" data-ui="window">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5v7a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H8L6.8 3.5H3.5a1 1 0 0 0-1 1z"/></svg>Trayectoria <i>/</i> <b>Todo</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>Todo<em>8</em></span>
+                <span class="ui-win__label">Tipo</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 5.5h11v7h-11z"/><path d="M6 5.5V4h4v1.5M2.5 9h11"/></svg>Trabajo<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 3 14 6 8 9 2 6z"/><path d="M4.5 7.5v3c0 .8 1.6 1.5 3.5 1.5s3.5-.7 3.5-1.5v-3"/></svg>Estudios<em>1</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6.5" r="3"/><path d="M6.5 9 5.5 13.5 8 12l2.5 1.5L9.5 9"/></svg>Certificados<em>4</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1" aria-hidden="true">26</span><span class="ui-win__who">EJARAD TIC</span><span class="ui-win__sub">Prácticas de Informática y Soporte Técnico</span><span class="ui-win__st" data-st>2026</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2" aria-hidden="true">25</span><span class="ui-win__who">Doku Perú</span><span class="ui-win__sub">Ingeniero de Software y QA</span><span class="ui-win__st" data-st>Desde 2025</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3" aria-hidden="true">24</span><span class="ui-win__who">QA independiente</span><span class="ui-win__sub">Pruebas funcionales y de integración</span><span class="ui-win__st" data-st>2024–25</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4" aria-hidden="true">22</span><span class="ui-win__who">Universidad César Vallejo</span><span class="ui-win__sub">Ingeniería de Sistemas, tercio superior</span><span class="ui-win__st" data-st>2022–26</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5" aria-hidden="true">26</span><span class="ui-win__who">Certificación UCV</span><span class="ui-win__sub">Desarrollador Web y Aplicaciones Móviles</span><span class="ui-win__st" data-st>2026</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1" aria-hidden="true">25</span><span class="ui-win__who">Certificación UCV</span><span class="ui-win__sub">Asistente de Help Desk</span><span class="ui-win__st" data-st>2025</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2" aria-hidden="true">25</span><span class="ui-win__who">Cisco NetAcad</span><span class="ui-win__sub">CyberOps Associate y CCNA (cursos)</span><span class="ui-win__st" data-st>2025–26</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3" aria-hidden="true">25</span><span class="ui-win__who">Cisco NetAcad</span><span class="ui-win__sub">Introducción a la Ciencia de Datos</span><span class="ui-win__st" data-st>2025</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Hablemos de tu proyecto</h2>
+        <p>Escríbeme con los detalles de tu proyecto o de tu vacante.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:patricioramosortiz@gmail.com">Escribirme un correo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Patricio Ramos</a>
+          <p class="footer__lede">Ingeniero de Sistemas, Piura.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Proyectos</h3><ul><li><a href="#proyectos">Cuatro proyectos</a></li><li><a href="https://github.com/Prortz">Código en GitHub</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Prácticas</h3><ul><li><a href="#proyecto">Proyecto</a></li><li><a href="#app">La app</a></li><li><a href="#niveles">Niveles de prueba</a></li><li><a href="#registro">Defectos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sobre mí</h3><ul><li><a href="#sobre-mi">Estudios y trabajo</a></li><li><a href="CV-Patricio-Ramos-Ortiz.pdf" download>Descargar el CV</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="mailto:patricioramosortiz@gmail.com">Escribirme un correo</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Patricio Ramos Ortiz</span>
+        <div class="socials"><a href="https://github.com/Prortz" aria-label="GitHub"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/patricioramosortiz" aria-label="LinkedIn"><svg class="ic ic-svg ic-24" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><g> <path d="M218.123122,218.127392 L180.191928,218.127392 L180.191928,158.724263 C180.191928,144.559023 179.939053,126.323993 160.463756,126.323993 C140.707926,126.323993 137.685284,141.757585 137.685284,157.692986 L137.685284,218.123441 L99.7540894,218.123441 L99.7540894,95.9665207 L136.168036,95.9665207 L136.168036,112.660562 L136.677736,112.660562 C144.102746,99.9650027 157.908637,92.3824528 172.605689,92.9280076 C211.050535,92.9280076 218.138927,118.216023 218.138927,151.114151 L218.123122,218.127392 Z M56.9550587,79.2685282 C44.7981969,79.2707099 34.9413443,69.4171797 34.9391618,57.260052 C34.93698,45.1029244 44.7902948,35.2458562 56.9471566,35.2436736 C69.1040185,35.2414916 78.9608713,45.0950217 78.963054,57.2521493 C78.9641017,63.090208 76.6459976,68.6895714 72.5186979,72.8184433 C68.3913982,76.9473153 62.7929898,79.26748 56.9550587,79.2685282 M75.9206558,218.127392 L37.94995,218.127392 L37.94995,95.9665207 L75.9206558,95.9665207 L75.9206558,218.127392 Z M237.033403,0.0182577091 L18.8895249,0.0182577091 C8.57959469,-0.0980923971 0.124827038,8.16056231 -0.001,18.4706066 L-0.001,237.524091 C0.120519052,247.839103 8.57460631,256.105934 18.8895249,255.9977 L237.033403,255.9977 C247.368728,256.125818 255.855922,247.859464 255.999,237.524091 L255.999,18.4548016 C255.851624,8.12438979 247.363742,-0.133792868 237.033403,0.000790807055" fill="currentColor"></path> </g></svg></a></div>
+        <span class="credits">Marcas y logotipos de sus propietarios.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* nav: the link of the section on screen takes aria-current (a 2px line under its word); a link may name
+   several sections in data-spy (the case study is four of them) */
+(() => {
+  const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link')];
+  const target = new Map();
+  links.forEach(a => {
+    const ids = (a.dataset.spy || (a.getAttribute('href') || '').slice(1)).split(/\s+/).filter(Boolean);
+    ids.forEach(id => { const s = document.getElementById(id); if (s) target.set(s, a); });
+  });
+  if (!target.size || !('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  let now = null;
+  const mark = a => { if (a === now) return; now = a; links.forEach(l => (l === a ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'))); };
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    const on = [...seen].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+    mark(on ? target.get(on) : null);
+  }, { rootMargin: '-50% 0px -49% 0px' });
+  target.forEach((a, s) => io.observe(s));
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
