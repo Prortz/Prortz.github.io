@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Patricio Ramos: ingeniero de sistemas y sus proyectos</title>
-<meta name="description" content="Portafolio de Patricio Ramos Ortiz, ingeniero de sistemas de Piura: una app móvil con 36 pruebas, un control de acceso con reconocimiento facial y un caso de datos del dengue.">
+<title>Patricio Ramos: desarrollador móvil y web</title>
+<meta name="description" content="Portafolio de Patricio Ramos Ortiz, desarrollador móvil y web de Piura: una app móvil con 36 pruebas, un control de acceso con reconocimiento facial y un caso de datos del dengue.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prortz.github.io/">
-<meta property="og:title" content="Patricio Ramos: ingeniero de sistemas">
+<meta property="og:title" content="Patricio Ramos: desarrollador móvil y web">
 <meta property="og:description" content="Una app móvil con 36 pruebas, un control de acceso con reconocimiento facial y un caso de datos del dengue. Todo el código está en GitHub.">
 <meta property="og:image" content="https://prortz.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,6 +211,9 @@
   /* hero, phone: the window keeps the project and its words; the language chip would run past its edge */
   @media (max-width: 639px) { .hero__window .ui-win__st { display: none; } }
 
+  /* sobre mí: la columna de tipos es de 128px; con menos relleno, «Certificados» cabe sin pisar la línea */
+  #sobre-mi .ui-win__side { padding-inline: 4px; }
+  #sobre-mi .ui-win__nav { padding-inline: 6px; gap: 6px; }
   /* sobre mí: the tools under the words */
   #sobre-mi .ic-chip-row { margin-top: var(--s-2); }
   @media (max-width: 639px) { #sobre-mi .ic-chip-row > .ic-chip { flex: 1 1 auto; justify-content: center; } }
@@ -289,7 +292,7 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <a class="pill" href="#proyectos"><span>Mi trabajo en GitHub</span><span class="muted">Ver los proyectos</span></a>
-        <h1 id="hero-h">Patricio Ramos <span class="hero__role">Ingeniero de Sistemas</span></h1>
+        <h1 id="hero-h">Patricio Ramos <span class="hero__role">Desarrollador móvil y web</span></h1>
         <p class="hero__lead">Una app móvil con 36 pruebas automatizadas, un control de acceso con reconocimiento facial, un caso de datos del dengue y un encriptador de texto. Todo el código está en GitHub.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:patricioramosortiz@gmail.com">Escribirme un correo</a><a class="btn btn--secondary" href="CV-Patricio-Ramos-Ortiz.pdf" download>Descargar el CV</a></div>
       </div>
@@ -305,17 +308,18 @@
             <nav class="ui-win__side" aria-hidden="true">
               <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>Todos<em>5</em></span>
               <span class="ui-win__label">Año</span>
-              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2026<em>2</em></span>
-              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2025<em>2</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2026<em>1</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2025<em>1</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2024<em>2</em></span>
               <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>2023<em>1</em></span>
             </nav>
             <div class="ui-win__main">
               <div class="ui-win__cols" aria-hidden="true"><span>Repositorio</span><span>Descripción</span><span>Lenguaje</span><span></span></div>
               <ul class="ui-win__rows">
                 <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">26</span><span class="ui-win__who">ejarad-tic-app</span><span class="ui-win__sub">App Android de cableado estructurado</span><span class="ui-win__st" data-st>Dart</span></li>
-                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">26</span><span class="ui-win__who">Reconocimiento_Facial</span><span class="ui-win__sub">Acceso por reconocimiento facial y PIN</span><span class="ui-win__st" data-st>Python</span></li>
-                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">25</span><span class="ui-win__who">Integration_CasoDengue</span><span class="ui-win__sub">Casos de dengue en un modelo estrella</span><span class="ui-win__st" data-st>SSIS</span></li>
-                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">25</span><span class="ui-win__who">AnalisisCasoDengue</span><span class="ui-win__sub">Análisis multidimensional del dengue</span><span class="ui-win__st" data-st>SSAS</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">25</span><span class="ui-win__who">Reconocimiento_Facial</span><span class="ui-win__sub">Acceso por reconocimiento facial y PIN</span><span class="ui-win__st" data-st>Python</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">24</span><span class="ui-win__who">Integration_CasoDengue</span><span class="ui-win__sub">Casos de dengue en un modelo estrella</span><span class="ui-win__st" data-st>SSIS</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">24</span><span class="ui-win__who">AnalisisCasoDengue</span><span class="ui-win__sub">Análisis multidimensional del dengue</span><span class="ui-win__st" data-st>SSAS</span></li>
                 <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">23</span><span class="ui-win__who">Encriptador-de-texto</span><span class="ui-win__sub">Encriptador de texto por vocales</span><span class="ui-win__st" data-st>JavaScript</span></li>
               </ul>
             </div>
@@ -342,13 +346,13 @@
             <p class="link-row"><a class="link" href="#proyecto">Ver el caso</a><a class="link" href="https://github.com/Prortz/ejarad-tic-app">Ver el código</a></p>
           </div>
           <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-            <p class="t-label">Reconocimiento_Facial · Python · 2026</p>
+            <p class="t-label">Reconocimiento_Facial · Python · 2025</p>
             <p class="t-lead">Control de acceso a una vivienda: reconoce rostros en tiempo real, genera claves temporales para las visitas y abre la puerta con un Arduino o un ESP32. Su API usa FastAPI y tiene 22 pruebas. Se desarrolló para un grupo de niños de un colegio.</p>
             <p><a class="link" href="https://github.com/Prortz/Reconocimiento_Facial">Ver el repositorio</a></p>
           </div>
           <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-            <p class="t-label">Integration_CasoDengue · SSIS · 2025</p>
-            <p class="t-lead">Paquete de Integration Services que carga los casos de dengue de 2000 a 2023 en un modelo estrella, con una tabla de hechos y cuatro dimensiones. Un segundo repositorio, en Analysis Services, guarda su análisis.</p>
+            <p class="t-label">Integration_CasoDengue · SSIS · 2024</p>
+            <p class="t-lead">Paquete de Integration Services que carga 757&nbsp;890 registros de dengue (2000–2023) en un modelo estrella, con una tabla de hechos y cuatro dimensiones. Su análisis está en otro repositorio, en Analysis Services, y lo presenté en Power BI.</p>
             <p class="link-row"><a class="link" href="https://github.com/Prortz/Integration_CasoDengue">Ver la carga de datos</a><a class="link" href="https://github.com/Prortz/AnalisisCasoDengue">Ver el análisis</a></p>
           </div>
           <div id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
@@ -683,8 +687,8 @@
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <div class="section-head"><h2 id="sobre-h">Sobre mí. <span class="muted">Estudios, trabajo y herramientas.</span></h2></div>
-          <p class="t-lead">Estudio Ingeniería de Sistemas en la UCV y egreso en diciembre de 2026. Mi tesis es un sistema de visión artificial con redes convolucionales, en Python y TensorFlow, para detectar anomalías en el limón sutil.</p>
-          <p class="t-lead">He desarrollado una app con Flutter y Supabase, escrito consultas SQL y diseñado casos de prueba. Mi inglés es intermedio.</p>
+          <p class="t-lead">Soy egresado de Ingeniería de Sistemas de la UCV (diciembre de 2026). Mi tesis es un sistema de visión artificial con redes convolucionales, en Python y TensorFlow, para detectar anomalías en el limón sutil.</p>
+          <p class="t-lead">Desarrollo apps con Flutter y sistemas web con Laravel y React. En equipo hice una app para un gimnasio y un videojuego. Mi inglés es intermedio.</p>
           <div class="ic-chip-row">
             <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/flutter.svg" alt="" width="33" height="40">Flutter</span>
             <span class="ic-chip"><img loading="lazy" class="ic" src="assets/icons/dart.svg" alt="" width="40" height="40">Dart</span>
@@ -709,20 +713,20 @@
               <nav class="ui-win__side" aria-hidden="true">
                 <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>Todo<em>8</em></span>
                 <span class="ui-win__label">Tipo</span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 5.5h11v7h-11z"/><path d="M6 5.5V4h4v1.5M2.5 9h11"/></svg>Trabajo<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 5.5h11v7h-11z"/><path d="M6 5.5V4h4v1.5M2.5 9h11"/></svg>Trabajo<em>2</em></span>
                 <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 3 14 6 8 9 2 6z"/><path d="M4.5 7.5v3c0 .8 1.6 1.5 3.5 1.5s3.5-.7 3.5-1.5v-3"/></svg>Estudios<em>1</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6.5" r="3"/><path d="M6.5 9 5.5 13.5 8 12l2.5 1.5L9.5 9"/></svg>Certificados<em>4</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6.5" r="3"/><path d="M6.5 9 5.5 13.5 8 12l2.5 1.5L9.5 9"/></svg>Certificados<em>5</em></span>
               </nav>
               <div class="ui-win__main">
                 <ul class="ui-win__rows">
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1" aria-hidden="true">26</span><span class="ui-win__who">EJARAD TIC</span><span class="ui-win__sub">Prácticas de Informática y Soporte Técnico</span><span class="ui-win__st" data-st>2026</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2" aria-hidden="true">25</span><span class="ui-win__who">Doku Perú</span><span class="ui-win__sub">Ingeniero de Software y QA</span><span class="ui-win__st" data-st>Desde 2025</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3" aria-hidden="true">24</span><span class="ui-win__who">QA independiente</span><span class="ui-win__sub">Pruebas funcionales y de integración</span><span class="ui-win__st" data-st>2024–25</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4" aria-hidden="true">22</span><span class="ui-win__who">Universidad César Vallejo</span><span class="ui-win__sub">Ingeniería de Sistemas, tercio superior</span><span class="ui-win__st" data-st>2022–26</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2" aria-hidden="true">25</span><span class="ui-win__who">Doku Perú</span><span class="ui-win__sub">Ingeniero de Software y QA</span><span class="ui-win__st" data-st>2025–26</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4" aria-hidden="true">22</span><span class="ui-win__who">Universidad César Vallejo</span><span class="ui-win__sub">Ingeniería de Sistemas, egresado</span><span class="ui-win__st" data-st>2022–26</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5" aria-hidden="true">26</span><span class="ui-win__who">Certificación UCV</span><span class="ui-win__sub">Desarrollador Web y Aplicaciones Móviles</span><span class="ui-win__st" data-st>2026</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1" aria-hidden="true">25</span><span class="ui-win__who">Certificación UCV</span><span class="ui-win__sub">Asistente de Help Desk</span><span class="ui-win__st" data-st>2025</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2" aria-hidden="true">25</span><span class="ui-win__who">Cisco NetAcad</span><span class="ui-win__sub">CyberOps Associate y CCNA (cursos)</span><span class="ui-win__st" data-st>2025–26</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3" aria-hidden="true">25</span><span class="ui-win__who">Cisco NetAcad</span><span class="ui-win__sub">Introducción a la Ciencia de Datos</span><span class="ui-win__st" data-st>2025</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4" aria-hidden="true">23</span><span class="ui-win__who">Oracle Next Education</span><span class="ui-win__sub">Java Orientado a Objetos, con Alura Latam</span><span class="ui-win__st" data-st>2023</span></li>
                 </ul>
               </div>
             </div>
@@ -746,7 +750,7 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Patricio Ramos</a>
-          <p class="footer__lede">Ingeniero de Sistemas, Piura.</p>
+          <p class="footer__lede">Egresado de Ingeniería de Sistemas, Piura.</p>
         </div>
         <div class="span-2 footer__col"><h3>Proyectos</h3><ul><li><a href="#proyectos">Cuatro proyectos</a></li><li><a href="https://github.com/Prortz">Código en GitHub</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Prácticas</h3><ul><li><a href="#proyecto">Proyecto</a></li><li><a href="#app">La app</a></li><li><a href="#niveles">Niveles de prueba</a></li><li><a href="#registro">Defectos</a></li></ul></div>
